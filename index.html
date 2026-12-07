@@ -9,7 +9,7 @@
 <header class="top">
   <button class="icon-btn mobile-menu" id="menuToggle" aria-label="メニュー">☰</button>
   <a class="brand" href="#" id="homeButton"><span class="logo">N</span><span><b>niwatori_blocker</b><small>PRIVATE BROWSER</small></span></a>
-  <div class="top-actions"><span class="privacy-pill"><i></i> プライベートモード</span><button id="theme" class="icon-btn" aria-label="テーマ切替" title="テーマ切替">◐</button></div>
+  <div class="top-actions"><span class="privacy-pill"><i></i> 端末内に保存</span><button id="theme" class="icon-btn" aria-label="テーマ切替" title="テーマ切替">◐</button></div>
 </header>
 <div class="browser-toolbar">
   <button class="icon-btn" id="back" title="戻る" aria-label="戻る">‹</button><button class="icon-btn" id="forward" title="進む" aria-label="進む">›</button><button class="icon-btn" id="reload" title="再読み込み" aria-label="再読み込み">↻</button>
@@ -44,7 +44,7 @@
     </section>
     <section class="web-view" id="webView" hidden>
       <div class="page-toolbar"><span id="pageTitle">ページ表示</span><span id="pageAddress" class="page-address"></span><button id="openExternal">外部ブラウザで開く ↗</button></div>
-      <iframe id="pageFrame" title="閲覧ページ" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <iframe id="pageFrame" title="閲覧ページ" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
       <div id="frameFallback" class="frame-fallback" hidden><b>このサイトは埋め込み表示に対応していません。</b><p>サイト側のセキュリティ設定により、niwatori_blocker内に表示できません。外部ブラウザで開いてください。</p><button id="fallbackOpen">外部ブラウザで開く</button></div>
     </section>
     <section class="list-view" id="listView" hidden><div class="section-title"><h2 id="listTitle">ブックマーク</h2><button id="clearList" class="subtle-btn">削除</button></div><div id="listItems" class="list-items"></div></section>
