@@ -9,7 +9,7 @@
 <header class="top">
   <button class="icon-btn mobile-menu" id="menuToggle" aria-label="メニュー">☰</button>
   <a class="brand" href="#" id="homeButton"><span class="logo">N</span><span><b>niwatori_blocker</b><small>DNS AD BLOCKER</small></span></a>
-  <div class="top-actions"><span class="version-badge" id="versionBadge">v0.2.2</span><span class="privacy-pill"><i></i> 端末内に保存</span><button id="theme" class="icon-btn" aria-label="テーマ切替" title="テーマ切替">◐</button></div>
+  <div class="top-actions"><span class="version-badge" id="versionBadge">v0.2.3</span><span class="privacy-pill"><i></i> 端末内に保存</span><button id="theme" class="icon-btn" aria-label="テーマ切替" title="テーマ切替">◐</button></div>
 </header>
 <div class="browser-toolbar">
   <button class="icon-btn" id="back" title="戻る" aria-label="戻る">‹</button><button class="icon-btn" id="forward" title="進む" aria-label="進む">›</button><button class="icon-btn" id="reload" title="再読み込み" aria-label="再読み込み">↻</button>
@@ -32,7 +32,7 @@
         <h1>広告をブロックして、<span>快適に閲覧。</span></h1>
         <p>URLを入力するか、検索ワードを入力して始めよう。</p>
         <form id="heroSearch" class="hero-form"><input id="heroUrl" placeholder="https://example.com または検索ワード" autocomplete="url"><button type="submit">開く</button></form>
-        <div class="quick-actions"><button id="openDirect">別タブで直接開く ↗</button><button id="focusAddress">アドレスバーに入力</button></div>
+        <div class="quick-actions"><button id="focusAddress">アドレスバーに入力</button></div>
       </div>
       <section class="quick-section"><div class="section-title"><h2>クイックアクセス</h2><span>よく使うサイト</span></div><div class="quick-grid" id="quickGrid">
         <button class="quick-card" data-url="https://duckduckgo.com"><b class="quick-icon">D</b><span>DuckDuckGo</span></button>
@@ -43,14 +43,14 @@
       <div class="notice"><b>保護機能について</b><p>niwatori_blockerはDNS方式の広告ブロッカーです。DNSサーバー接続後、対応端末の通信を保護します。</p></div>
     </section>
     <section class="web-view" id="webView" hidden>
-      <div class="page-toolbar"><span id="pageTitle">ページ表示</span><span id="pageAddress" class="page-address"></span><button id="openExternal">外部ブラウザで開く ↗</button></div>
+      <div class="page-toolbar"><span id="pageTitle">ページ表示</span><span id="pageAddress" class="page-address"></span></div>
       <iframe id="pageFrame" title="閲覧ページ" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
-      <div id="frameFallback" class="frame-fallback" hidden><b>このサイトはアプリ内表示に対応していません。</b><p>サイト側のセキュリティ設定などにより、アプリ内に表示できません。広告ブロック機能が有効になったことを意味する画面でもありません。外部ブラウザで開いてください。</p><button id="fallbackOpen">外部ブラウザで開く</button></div>
+      <div id="frameFallback" class="frame-fallback" hidden><b>このサイトはアプリ内表示に対応していません。</b><p>サイト側のセキュリティ設定により、この画面内には表示できません。別のサイトを開くか、ホームに戻ってください。</p></div>
     </section>
     <section class="list-view" id="listView" hidden><div class="section-title"><h2 id="listTitle">ブックマーク</h2><button id="clearList" class="subtle-btn">削除</button></div><div id="listItems" class="list-items"></div></section>
     <section class="stats-view" id="statsView" hidden><div class="section-title"><h2>ブロック統計</h2><span class="tag pending">DNS未接続</span></div><div class="stat-grid"><article><small>DNS問い合わせ</small><b>--</b><span>接続後に表示</span></article><article><small>ブロック数</small><b>--</b><span>接続後に表示</span></article><article><small>ブロック率</small><b>--</b><span>接続後に表示</span></article></div><div class="notice"><b>統計データはまだありません</b><p>DNSエンジンを接続すると、実際の問い合わせ数・ブロック数・ブロック率をここに表示します。架空の数値は表示しません。</p></div></section>
   </main>
 </div>
-<footer><span>niwatori_blocker <b id="appVersion">v0.2.2</b></span><span id="footerStatus">DNS protection: 未接続</span></footer>
+<footer><span>niwatori_blocker <b id="appVersion">v0.2.3</b></span><span id="footerStatus">DNS protection: 未接続</span></footer>
 <script src="app.js"></script>
 </body></html>
