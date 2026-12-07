@@ -1,5 +1,7 @@
 (() => {
 "use strict";
+const APP_VERSION = "0.2.2";
+for (const id of ["versionBadge","appVersion"]) { const el=document.getElementById(id); if(el) el.textContent="v"+APP_VERSION; }
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const STORAGE = {theme:"nb_theme",bookmarks:"nb_bookmarks",history:"nb_history",tabs:"nb_tabs"};
@@ -28,7 +30,7 @@ function closeTab(id){if(tabs.length===1){tabs[0]={id:tabs[0].id,url:"",title:"�
 function recordHistory(url){historyItems.unshift({url,title:hostTitle(url),time:Date.now()});historyItems=historyItems.filter((x,i,a)=>a.findIndex(y=>y.url===x.url)===i).slice(0,100);safeSet(STORAGE.history,historyItems)}
 let frameTimer=0;
 function showFrameFallback(){if(!$("webView").hidden){$("pageFrame").hidden=true;$("frameFallback").hidden=false}}
-function showWeb(url,push=true){const tab=activeTab();if(push&&tab.url&&tab.url!==url)tab.stack.push(tab.url);tab.url=url;tab.title=hostTitle(url);saveTabs();renderTabs();$("url").value=url;$("pageAddress").textContent=url;$("pageTitle").textContent=tab.title;$("pageFrame").hidden=false;$("frameFallback").hidden=true;showView("web");$("pageFrame").src=url;clearTimeout(frameTimer);frameTimer=setTimeout(showFrameFallback,9000);if(push)recordHistory(url)}
+function showWeb(url,push=true){const tab=activeTab();if(push&&tab.url&&tab.url!==url)tab.stack.push(tab.url);tab.url=url;tab.title=hostTitle(url);saveTabs();renderTabs();$("url").value=url;$("pageAddress").textContent=url;$("pageTitle").textContent=tab.title;$("pageFrame").hidden=false;$("frameFallback").hidden=true;showView("web");$("pageFrame").src=url;clearTimeout(frameTimer);frameTimer=setTimeout(showFrameFallback,5500);if(push)recordHistory(url)}
 function go(raw){const url=normalize(raw);if(!url){alert("有効なURLまたは検索ワードを入力してください。");return}showWeb(url,true)}
 $("search").addEventListener("submit",e=>{e.preventDefault();go($("url").value)});
 $("heroSearch").addEventListener("submit",e=>{e.preventDefault();go($("heroUrl").value)});
@@ -51,5 +53,5 @@ $("pageFrame").addEventListener("error",showFrameFallback);
 $("menuToggle").addEventListener("click",()=>$("side").classList.toggle("open"));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="l"){e.preventDefault();$("url").focus();$("url").select()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="t"){e.preventDefault();newTab()}});
 renderTabs();switchTab(activeId);
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
 })();
