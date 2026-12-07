@@ -11,3 +11,10 @@
 .tab{height:29px;min-width:105px;max-width:170px;padding:3px 7px;font-size:11px;gap:5px}
 .tab-add{height:27px;width:27px;font-size:17px}
 @media(max-width:720px){.side{width:190px;padding:13px 10px}.side-link{font-size:13px;padding:9px 11px}.tabs{height:34px}.tab{height:28px;min-width:92px;max-width:145px;font-size:10px;padding:3px 6px}}
+
+/* v0.2.2: visible release version and clearer iframe fallback */
+.version-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.3px;background:var(--panel2)}
+.frame-fallback{width:min(100%,620px);border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(24px,5vw,44px);box-shadow:var(--shadow)}
+.frame-fallback b{font-size:17px}
+.frame-fallback button{background:var(--accent);color:var(--accentText);border:0;font-weight:800;padding:10px 17px}
+@media(max-width:720px){.version-badge{font-size:10px;padding:4px 7px}.top-actions{gap:7px}}
