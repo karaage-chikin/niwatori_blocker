@@ -2,14 +2,14 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171b20">
-<meta name="description" content="niwatori_blocker - DNS広告ブロッカー">
+<meta name="description" content="niwatori_blocker - Web版広告ブロッカー開発プロジェクト">
 <title>niwatori_blocker</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="top">
   <button class="icon-btn mobile-menu" id="menuToggle" aria-label="メニュー">☰</button>
-  <a class="brand" href="#" id="homeButton"><span class="logo">N</span><span><b>niwatori_blocker</b><small>DNS AD BLOCKER</small></span></a>
-  <div class="top-actions"><span class="version-badge" id="versionBadge">v0.2.3</span><span class="privacy-pill"><i></i> 端末内に保存</span><button id="theme" class="icon-btn" aria-label="テーマ切替" title="テーマ切替">◐</button></div>
+  <a class="brand" href="#" id="homeButton"><span class="logo">N</span><span><b>niwatori_blocker</b><small>WEB AD BLOCKER</small></span></a>
+  <div class="top-actions"><span class="version-badge" id="versionBadge">v0.3.0</span><span class="privacy-pill"><i></i> 端末内に保存</span><button id="theme" class="icon-btn" aria-label="テーマ切替" title="テーマ切替">◐</button></div>
 </header>
 <div class="browser-toolbar">
   <button class="icon-btn" id="back" title="戻る" aria-label="戻る">‹</button><button class="icon-btn" id="forward" title="進む" aria-label="進む">›</button><button class="icon-btn" id="reload" title="再読み込み" aria-label="再読み込み">↻</button>
@@ -23,13 +23,13 @@
     <button class="side-link" data-panel="bookmarks">☆ <span>ブックマーク</span></button>
     <button class="side-link" data-panel="history">◷ <span>履歴</span></button>
     <button class="side-link" data-panel="stats">▥ <span>ブロック統計</span></button>
-    <div class="side-bottom"><span class="status-dot"></span><span>DNSエンジン未接続</span></div>
+    <div class="side-bottom"><span class="status-dot"></span><span>広告ブロック機能は未接続</span></div>
   </aside>
   <main class="main">
     <section class="home-view" id="homeView">
       <div class="hero">
-        <div class="shield">N</div><div class="eyebrow">DNS AD BLOCKER</div>
-        <h1>広告をブロックして、<span>快適に閲覧。</span></h1>
+        <div class="shield">N</div><div class="eyebrow">WEB AD BLOCKER</div>
+        <h1>広告の少ない、<span>快適なWebへ。</span></h1>
         <p>URLを入力するか、検索ワードを入力して始めよう。</p>
         <form id="heroSearch" class="hero-form"><input id="heroUrl" placeholder="https://example.com または検索ワード" autocomplete="url"><button type="submit">開く</button></form>
         <div class="quick-actions"><button id="focusAddress">アドレスバーに入力</button></div>
@@ -40,7 +40,7 @@
         <button class="quick-card" data-url="https://www.youtube.com"><b class="quick-icon">▶</b><span>YouTube</span></button>
         <button class="quick-card" data-url="https://github.com"><b class="quick-icon">GH</b><span>GitHub</span></button>
       </div></section>
-      <div class="notice"><b>保護機能について</b><p>niwatori_blockerはDNS方式の広告ブロッカーです。DNSサーバー接続後、対応端末の通信を保護します。</p></div>
+      <div class="notice"><b>現在のWeb版について</b><p>このページはインストール不要で使えるWebアプリです。現在はタブ・ブックマーク・履歴などのブラウザ画面が動作しますが、一般のWebサイトの広告通信を遮断する機能はまだ接続されていません。また、サイト側がiframe表示を禁止している場合は、この画面内で開けません。</p></div>
     </section>
     <section class="web-view" id="webView" hidden>
       <div class="page-toolbar"><span id="pageTitle">ページ表示</span><span id="pageAddress" class="page-address"></span></div>
@@ -48,9 +48,9 @@
       <div id="frameFallback" class="frame-fallback" hidden><b>このサイトはアプリ内表示に対応していません。</b><p>サイト側のセキュリティ設定により、この画面内には表示できません。別のサイトを開くか、ホームに戻ってください。</p></div>
     </section>
     <section class="list-view" id="listView" hidden><div class="section-title"><h2 id="listTitle">ブックマーク</h2><button id="clearList" class="subtle-btn">削除</button></div><div id="listItems" class="list-items"></div></section>
-    <section class="stats-view" id="statsView" hidden><div class="section-title"><h2>ブロック統計</h2><span class="tag pending">DNS未接続</span></div><div class="stat-grid"><article><small>DNS問い合わせ</small><b>--</b><span>接続後に表示</span></article><article><small>ブロック数</small><b>--</b><span>接続後に表示</span></article><article><small>ブロック率</small><b>--</b><span>接続後に表示</span></article></div><div class="notice"><b>統計データはまだありません</b><p>DNSエンジンを接続すると、実際の問い合わせ数・ブロック数・ブロック率をここに表示します。架空の数値は表示しません。</p></div></section>
+    <section class="stats-view" id="statsView" hidden><div class="section-title"><h2>ブロック統計</h2><span class="tag pending">未接続</span></div><div class="stat-grid"><article><small>DNS問い合わせ</small><b>--</b><span>機能接続後に表示</span></article><article><small>ブロック数</small><b>--</b><span>機能接続後に表示</span></article><article><small>ブロック率</small><b>--</b><span>機能接続後に表示</span></article></div><div class="notice"><b>広告ブロックエンジンは未接続です</b><p>WebページだけではSafari全体の通信を監視・遮断できません。実際に広告をブロックする方式を追加する場合も、Web版で可能な範囲とiPadOSの制限を区別して実装します。実測していない数値は表示しません。</p></div></section>
   </main>
 </div>
-<footer><span>niwatori_blocker <b id="appVersion">v0.2.3</b></span><span id="footerStatus">DNS protection: 未接続</span></footer>
+<footer><span>niwatori_blocker <b id="appVersion">v0.3.0</b></span><span id="footerStatus">Web版 / 広告ブロック機能は未接続</span></footer>
 <script src="app.js"></script>
 </body></html>
