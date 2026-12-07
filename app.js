@@ -93,3 +93,5 @@ $("pageFrame").addEventListener("error",()=>{$("pageFrame").hidden=true;$("frame
 $("menuToggle").addEventListener("click",()=>$("side").classList.toggle("open"));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="l"){e.preventDefault();$("url").focus();$("url").select()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="t"){e.preventDefault();newTab()}});
 renderTabs();switchTab(activeId);
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
