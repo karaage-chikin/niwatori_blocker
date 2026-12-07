@@ -51,3 +51,15 @@ GitHub Pagesで静的ファイルを配信できます。Settings > Pagesでmain
 - 外部ブラウザで開くボタンと動作を削除
 - アプリ内表示できないサイトには簡潔な案内を表示
 - Service Workerのキャッシュを更新
+
+
+## iPadネイティブアプリ版（開発中）
+
+Web版とは別に、iPadで独立して起動するSwiftUI / WKWebView版のソースを `ios/NiwatoriBlockerApp/` に追加しました。
+
+- Safariアプリを起動せず、アプリ内のWKWebViewでページを表示
+- URL入力・検索、戻る・進む・再読み込み
+- タブの追加・切り替え・閉じる
+- WKContentRuleListを使った基本的な広告・トラッカー遮断ルール
+
+現時点ではソースコードのスターター段階です。Xcodeプロジェクトへの組み込み、iPad実機ビルド、フィルターの拡充、動作確認はこれからです。Web版のv0.2.3はそのまま残しています。
