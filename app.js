@@ -46,7 +46,7 @@ $("forward").addEventListener("click",()=>alert("この簡易画面では進む�
 $("reload").addEventListener("click",()=>{if(activeTab().url)showWeb(activeTab().url,false);else showView("home")});
 const external=()=>{const u=activeTab().url;if(u)window.open(u,"_blank","noopener,noreferrer")};
 $("openExternal").addEventListener("click",external);$("fallbackOpen").addEventListener("click",external);
-$("pageFrame").addEventListener("load",()=>clearTimeout(frameTimer));
+// iframeのloadイベントは埋め込み拒否時にも発生するため、タイムアウト判定を維持する。
 $("pageFrame").addEventListener("error",showFrameFallback);
 $("menuToggle").addEventListener("click",()=>$("side").classList.toggle("open"));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="l"){e.preventDefault();$("url").focus();$("url").select()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="t"){e.preventDefault();newTab()}});
