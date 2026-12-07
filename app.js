@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const APP_VERSION = "0.2.3";
+const APP_VERSION = "0.3.0";
 for (const id of ["versionBadge","appVersion"]) { const el=document.getElementById(id); if(el) el.textContent="v"+APP_VERSION; }
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
