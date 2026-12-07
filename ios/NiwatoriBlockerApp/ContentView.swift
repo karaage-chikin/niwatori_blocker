@@ -20,7 +20,6 @@ final class BrowserTab: ObservableObject, Identifiable {
         configuration.userContentController = controller
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = true
-        webView.isInspectable = true
     }
 
     func open(_ text: String) {
