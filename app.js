@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const APP_VERSION = "0.2.2";
+const APP_VERSION = "0.2.3";
 for (const id of ["versionBadge","appVersion"]) { const el=document.getElementById(id); if(el) el.textContent="v"+APP_VERSION; }
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -36,7 +36,7 @@ $("search").addEventListener("submit",e=>{e.preventDefault();go($("url").value)}
 $("heroSearch").addEventListener("submit",e=>{e.preventDefault();go($("heroUrl").value)});
 $("newTab").addEventListener("click",newTab);
 $("focusAddress").addEventListener("click",()=>$("url").focus());
-$("openDirect").addEventListener("click",()=>{const url=normalize($("heroUrl").value);if(url)window.open(url,"_blank","noopener,noreferrer");else $("heroUrl").focus()});
+
 $("homeButton").addEventListener("click",e=>{e.preventDefault();showView("home");$("url").value=""});
 document.querySelectorAll(".quick-card").forEach(b=>b.addEventListener("click",()=>go(b.dataset.url)));
 $("bookmark").addEventListener("click",()=>{const url=activeTab().url||normalize($("url").value);if(!url){$("url").focus();return}const exists=bookmarks.some(x=>x.url===url);bookmarks=exists?bookmarks.filter(x=>x.url!==url):[{url,title:hostTitle(url),time:Date.now()},...bookmarks].slice(0,100);safeSet(STORAGE.bookmarks,bookmarks);$("bookmark").textContent=exists?"☆":"★";if(activePanel==="bookmarks")renderList("bookmarks")});
@@ -46,8 +46,7 @@ $("clearList").addEventListener("click",()=>{if(activePanel==="bookmarks"){if(co
 $("back").addEventListener("click",()=>{const t=activeTab();if(t.stack.length){const p=t.stack.pop();t.url="";showWeb(p,false)}else showView("home")});
 $("forward").addEventListener("click",()=>alert("この簡易画面では進む操作に対応していません。"));
 $("reload").addEventListener("click",()=>{if(activeTab().url)showWeb(activeTab().url,false);else showView("home")});
-const external=()=>{const u=activeTab().url;if(u)window.open(u,"_blank","noopener,noreferrer")};
-$("openExternal").addEventListener("click",external);$("fallbackOpen").addEventListener("click",external);
+
 // iframeのloadイベントは埋め込み拒否時にも発生するため、タイムアウト判定を維持する。
 $("pageFrame").addEventListener("error",showFrameFallback);
 $("menuToggle").addEventListener("click",()=>$("side").classList.toggle("open"));
